@@ -1,0 +1,53 @@
+const int redPin = A0;
+const int greenPin = A1;
+const int bluePin = A2;
+const int LDRPin = A3;
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(redPin, OUTPUT);
+  pinMode(greenPin, OUTPUT);
+  pinMode(bluePin, OUTPUT);
+  pinMode(LDRPin, INPUT);
+
+}
+
+void loop() {
+  // Turn on Red LED
+  analogWrite(redPin, 255);  // Full intensity
+  delay(200); // Wait for a brief period
+  int redIntensity = analogRead(LDRPin);
+
+  // Turn on Green LED
+  analogWrite(redPin, 0);  // Turn off red
+  analogWrite(greenPin, 255);  // Full intensity
+  delay(200); // Wait for a brief period
+  int greenIntensity = analogRead(LDRPin);
+
+  // Turn on Blue LED
+  analogWrite(greenPin, 0);  // Turn off green
+  analogWrite(bluePin, 255);  // Full intensity
+  delay(200); // Wait for a brief period
+  int blueIntensity = analogRead(LDRPin);
+  analogWrite(bluePin, 0);  // Turn off blue
+  delay(200);
+
+  // Determine the color based on intensities
+  Serial.print(redIntensity);
+  Serial.print(",");
+  Serial.print(greenIntensity);
+  Serial.print(",");
+  Serial.print(blueIntensity);
+
+  if (redIntensity > greenIntensity && redIntensity > blueIntensity) {
+    Serial.println("Red");
+  } else if (greenIntensity > redIntensity && greenIntensity > blueIntensity) {
+    Serial.println("Green");
+  } else if (blueIntensity > redIntensity && blueIntensity > greenIntensity) {
+    Serial.println("Blue");
+  } else if (redIntensity == greenIntensity && redIntensity == blueIntensity) {
+    Serial.println("White");
+  } else {
+    Serial.println("Unknown Color");
+  }
+}
